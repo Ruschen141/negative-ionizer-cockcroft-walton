@@ -1,48 +1,45 @@
-# Negative ionizer: Cockcroft–Walton high-voltage multiplier
+# Negative air ionizer: 33-diode Cockcroft–Walton multiplier
 
-Course project for High Voltage Engineering (Sakarya University, Electrical and Electronics Engineering, fall 2025). I designed, simulated and built a mains-powered negative air ionizer. It is based on a Cockcroft–Walton diode–capacitor voltage multiplier, which produces a high negative DC voltage for corona discharge at a needle electrode.
+A mains-powered high-voltage source for corona ion generation, taken from calculation through simulation to a hand-built PCB.
+- Course project, High Voltage Engineering, Sakarya University EEE (Dec 2025)
+- **Full technical report: [docs/report.pdf](docs/report.pdf)**
 
-## What was done
+## Key results
 
-1. **Design and simulation**
-   - Drew the multiplier ladder (clamp + rectifier stages) in Proteus.
-   - Modelled it in Simulink (Simscape Electrical) to check the output level. The simulated output was about **−10.7 kV** DC (screenshot below).
-2. **Component selection**
-   - 33 × 1N4007 diodes
-   - 33 × 100 nF / 630 V polyester film capacitors
-   - 3 × 3.3 MΩ output resistors, which limit the current to the electrode
-   - 100 mA glass fuse with PCB holder
-   - 2-pin terminal block
-3. **PCB.** Single-sided layout in Proteus ARES, on a 10 × 20 cm copper-clad board.
-4. **Fabrication**
-   - Toner transfer with an iron; touch-up with a marker.
-   - Etched in hydrogen peroxide + hydrochloric acid, with gloves and ventilation.
-   - Hand-drilled, assembled and soldered.
-5. **Cost.** About 975 TL in materials and labour, which comes to roughly 1200 TL with a 20 % margin.
+| | |
+|---|---|
+| Input | 230 V<sub>rms</sub>, 50 Hz mains, 100 mA fuse |
+| Multiplier | 33 × 1N4007, 33 × 100 nF / 630 V film (≈ 16.5 CW stages) |
+| Ideal no-load output | −N·V<sub>p</sub> = −10.73 kV |
+| Simulated output (Simulink / Simscape Electrical) | **−10.69 kV**, within 0.2 % of the value corrected for diode drop |
+| Estimated output at 5 µA corona current | ≈ −7.6 kV, ≈ 144 V<sub>pp</sub> ripple (equivalent source resistance ≈ 626 MΩ) |
+| PCB | Single-sided, 10 × 20 cm, laid out in Proteus ARES, toner transfer + H<sub>2</sub>O<sub>2</sub>/HCl etch |
 
-## Files
+![Estimated regulation](images/regulation.png)
+
+## What the report covers
+
+- **Operating principle.** How corona generates negative ions, and how each clamp + peak-rectifier stage of a Cockcroft–Walton ladder adds V<sub>p</sub>.
+- **Component stress.** Diodes run at 72 % of V<sub>RRM</sub> at high line. Ladder capacitors run at **114 % of their 630 V rating** at high line, so they need to change to 1 kV parts.
+- **Load regulation and ripple.** Uses the classical CW model (Kuffel et al.) and gives a table from 0 to 10 µA.
+- **Current limiting and stored energy.** About 17 µA short-circuit current and about 0.67 J stored in the ladder.
+- **PCB clearance.** About 3.6 mm between rungs at high line, per IPC-2221B B2.
+- **Design review for revision 2.** Capacitor rating, HV-rated output resistors, bleeder resistors, HV-probe measurement, enclosure.
+
+## Repository
 
 | Path | Content |
 |---|---|
-| `design/negative_ionizer.pdsprj` | Proteus 8 project (schematic + PCB layout) |
-| `design/copper_layer.pdf` / `.svg` | 1:1 copper artwork used for toner transfer |
+| `docs/report.pdf` | Technical report |
+| `design/negative_ionizer.pdsprj` | Proteus 8 project: schematic and PCB |
+| `design/copper_layer.pdf`, `.svg` | 1:1 copper artwork for toner transfer |
 | `simulation/negative_ionizer.slx` | Simulink / Simscape Electrical model |
-| `images/` | Schematic, PCB layout, Simulink model and copper artwork screenshots |
+| `images/` | Schematic, layout, simulation and regulation figures |
 
-## Schematic
-
-![](images/schematic_part1.png)
-![](images/schematic_part2.png)
-
-## Simulation
-
-![](images/simulink_model.png)
-
-## PCB
-
-![](images/pcb_layout.png)
-![](images/copper_layer.png)
+| Schematic (first half) | PCB layout |
+|---|---|
+| ![](images/schematic_part1.png) | ![](images/pcb_layout.png) |
 
 ## Safety
 
-This circuit runs directly from mains and its output reaches several kilovolts. The capacitors stay charged after power is removed. Only build or operate it with proper insulation, an enclosure, and a discharge procedure.
+The circuit is not isolated from the mains, and its output reaches several kilovolts. The capacitors keep their charge after the plug is removed. Build or operate it only inside an insulating enclosure, and always discharge it before handling.
